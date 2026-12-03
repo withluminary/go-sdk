@@ -172,6 +172,7 @@ func TestDocumentDownload(t *testing.T) {
 		option.WithBaseURL(baseURL),
 		option.WithClientID("My Client ID"),
 		option.WithClientSecret("My Client Secret"),
+		option.WithHeader("Authorization", "Bearer test-token"),
 	)
 	resp, err := client.Documents.Download(context.TODO(), "id")
 	if err != nil {
