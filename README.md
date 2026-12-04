@@ -1,4 +1,6 @@
-# Luminary SDK for Go
+# Luminary™ SDK for Go
+
+<img width="198" height="51" alt="image" src="https://github.com/user-attachments/assets/a56fca5c-e3f2-45c9-a31d-10bf981046ca" />
 
 <!-- x-release-please-start-version -->
 
@@ -6,9 +8,9 @@
 
 <!-- x-release-please-end -->
 
-Luminary SDK for Go. Installable software for estate planning, trust planning, and charitable gift planning: collect, edit, organize, transmit, store, and share data; automate business processes and manage workflows.
+Luminary™ SDK for Go. Installable software for estate planning, trust planning, and charitable gift planning: collect, edit, organize, transmit, store, and share data; automate business processes and manage workflows.
 
-The Luminary Go library provides convenient access to the Luminary REST API
+The Luminary™ Go library provides convenient access to the Luminary REST API
 from applications written in Go.
 
 It is generated with [Stainless](https://www.stainless.com/).
