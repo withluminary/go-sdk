@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.3](https://github.com/withluminary/go-sdk/compare/v0.8.2...v0.8.3) (2026-12-04)
+
+
+### Documentation
+
+* update README title and description for trademark filing ([#14](https://github.com/withluminary/go-sdk/issues/14)) ([2f8f7d2](https://github.com/withluminary/go-sdk/commit/2f8f7d237b09f2678311f3f90dded1735751efd0))
+
 ## 0.8.2 (2026-08-06)
 
 Full Changelog: [v0.8.1...v0.8.2](https://github.com/withluminary/go-sdk/compare/v0.8.1...v0.8.2)
