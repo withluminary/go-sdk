@@ -1,5 +1,8 @@
 # Luminary SDK for Go
 
+<img width="246" height="57" alt="image" src="https://github.com/user-attachments/assets/4a5218d3-5678-4cfa-a176-bc26bf5b7699" />
+
+
 <!-- x-release-please-start-version -->
 
 <a href="https://pkg.go.dev/github.com/withluminary/go-sdk"><img src="https://pkg.go.dev/badge/github.com/withluminary/go-sdk.svg" alt="Go Reference"></a>
