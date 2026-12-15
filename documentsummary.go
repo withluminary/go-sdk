@@ -114,9 +114,11 @@ type DocumentSummary struct {
 	Summary string `json:"summary" api:"required"`
 	// Timestamp when the summary was last updated
 	UpdatedAt time.Time `json:"updated_at" api:"required" format:"date-time"`
-	// Indicates if the summary was AI-generated or user-entered
+	// Indicates how the summary was created. AI_AUTO: AI generated it automatically,
+	// such as on upload. AI_USER_INVOKED: AI generated it when a user asked. USER: a
+	// user wrote or edited it.
 	//
-	// Any of "AI_AUTO", "USER".
+	// Any of "AI_AUTO", "AI_USER_INVOKED", "USER".
 	EntryMode DocumentSummaryEntryMode `json:"entry_mode"`
 	// Format of the summary content
 	//
@@ -144,12 +146,15 @@ func (r *DocumentSummary) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
 
-// Indicates if the summary was AI-generated or user-entered
+// Indicates how the summary was created. AI_AUTO: AI generated it automatically,
+// such as on upload. AI_USER_INVOKED: AI generated it when a user asked. USER: a
+// user wrote or edited it.
 type DocumentSummaryEntryMode string
 
 const (
-	DocumentSummaryEntryModeAIAuto DocumentSummaryEntryMode = "AI_AUTO"
-	DocumentSummaryEntryModeUser   DocumentSummaryEntryMode = "USER"
+	DocumentSummaryEntryModeAIAuto        DocumentSummaryEntryMode = "AI_AUTO"
+	DocumentSummaryEntryModeAIUserInvoked DocumentSummaryEntryMode = "AI_USER_INVOKED"
+	DocumentSummaryEntryModeUser          DocumentSummaryEntryMode = "USER"
 )
 
 // Format of the summary content
@@ -191,9 +196,11 @@ type DocumentSummaryUpdateParams struct {
 	DisplayName param.Opt[string] `json:"display_name,omitzero"`
 	// The summary text content
 	Summary param.Opt[string] `json:"summary,omitzero"`
-	// Indicates if the summary was AI-generated or user-entered
+	// Indicates how the summary was created. AI_AUTO: AI generated it automatically,
+	// such as on upload. AI_USER_INVOKED: AI generated it when a user asked. USER: a
+	// user wrote or edited it.
 	//
-	// Any of "AI_AUTO", "USER".
+	// Any of "AI_AUTO", "AI_USER_INVOKED", "USER".
 	EntryMode DocumentSummaryEntryMode `json:"entry_mode,omitzero"`
 	// Format of the summary content
 	//
