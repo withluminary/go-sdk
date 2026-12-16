@@ -153,6 +153,9 @@ type Individual struct {
 	DeletedAt time.Time `json:"deleted_at" api:"nullable" format:"date-time"`
 	// Email address
 	Email string `json:"email" api:"nullable" format:"email"`
+	// Customer-supplied identifier from an external system. Unique within the caller's
+	// tenant when set.
+	ExternalID string `json:"external_id" api:"nullable"`
 	// Middle name of the individual
 	MiddleName string `json:"middle_name" api:"nullable"`
 	// Notes about the client profile
@@ -184,6 +187,7 @@ type Individual struct {
 		DateOfDeath   respjson.Field
 		DeletedAt     respjson.Field
 		Email         respjson.Field
+		ExternalID    respjson.Field
 		MiddleName    respjson.Field
 		Notes         respjson.Field
 		PostalCode    respjson.Field
@@ -219,6 +223,9 @@ type IndividualNewParams struct {
 	DateOfBirth param.Opt[time.Time] `json:"date_of_birth,omitzero" format:"date"`
 	// Email address
 	Email param.Opt[string] `json:"email,omitzero" format:"email"`
+	// Customer-supplied identifier from an external system. Unique within the caller's
+	// tenant when set.
+	ExternalID param.Opt[string] `json:"external_id,omitzero"`
 	// Middle name of the individual
 	MiddleName param.Opt[string] `json:"middle_name,omitzero"`
 	// Notes about the client profile
@@ -266,6 +273,9 @@ type IndividualUpdateParams struct {
 	DateOfDeath param.Opt[time.Time] `json:"date_of_death,omitzero" format:"date"`
 	// Email address
 	Email param.Opt[string] `json:"email,omitzero" format:"email"`
+	// Customer-supplied identifier from an external system. Unique within the caller's
+	// tenant when set. Send null to clear.
+	ExternalID param.Opt[string] `json:"external_id,omitzero"`
 	// Middle name of the individual
 	MiddleName param.Opt[string] `json:"middle_name,omitzero"`
 	// Notes about the client profile
@@ -307,6 +317,8 @@ type IndividualListParams struct {
 	After param.Opt[string] `query:"after,omitzero" json:"-"`
 	// Cursor for backward pagination. Returns items before this cursor.
 	Before param.Opt[string] `query:"before,omitzero" json:"-"`
+	// Filter by external ID (exact match within the caller's tenant)
+	ExternalID param.Opt[string] `query:"external_id,omitzero" json:"-"`
 	// Filter individuals by household ID
 	HouseholdID param.Opt[string] `query:"household_id,omitzero" json:"-"`
 	// Filter by primary client status

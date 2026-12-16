@@ -291,6 +291,9 @@ type HouseholdNewParamsPrimaryIndividual struct {
 	DateOfBirth param.Opt[time.Time] `json:"date_of_birth,omitzero" format:"date"`
 	// Email address
 	Email param.Opt[string] `json:"email,omitzero" format:"email"`
+	// Customer-supplied identifier from an external system. Unique within the caller's
+	// tenant when set.
+	ExternalID param.Opt[string] `json:"external_id,omitzero"`
 	// Middle name of the individual
 	MiddleName param.Opt[string] `json:"middle_name,omitzero"`
 	// Notes about the client profile
