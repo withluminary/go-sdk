@@ -118,8 +118,9 @@ type Individual struct {
 	FirstName string `json:"first_name" api:"required"`
 	// Household ID this individual belongs to
 	HouseholdID string `json:"household_id" api:"required"`
-	// Whether this client profile should be an eligible beneficiary for entities and
-	// gifts
+	// Deprecated. This field always returns true.
+	//
+	// Deprecated: deprecated
 	IsBeneficiary bool `json:"is_beneficiary" api:"required"`
 	// Whether this client profile is deceased
 	IsDeceased bool `json:"is_deceased" api:"required"`
@@ -128,7 +129,9 @@ type Individual struct {
 	IsGrantor bool `json:"is_grantor" api:"required"`
 	// Whether this is one of the (at most) two primary clients on this household
 	IsPrimary bool `json:"is_primary" api:"required"`
-	// Whether this client profile should be an eligible trustee for entities
+	// Deprecated. This field always returns true.
+	//
+	// Deprecated: deprecated
 	IsTrustee bool `json:"is_trustee" api:"required"`
 	// Last name of the individual
 	LastName string `json:"last_name" api:"required"`
@@ -150,6 +153,9 @@ type Individual struct {
 	DeletedAt time.Time `json:"deleted_at" api:"nullable" format:"date-time"`
 	// Email address
 	Email string `json:"email" api:"nullable" format:"email"`
+	// Customer-supplied identifier from an external system. Unique within the caller's
+	// tenant when set.
+	ExternalID string `json:"external_id" api:"nullable"`
 	// Middle name of the individual
 	MiddleName string `json:"middle_name" api:"nullable"`
 	// Notes about the client profile
@@ -181,6 +187,7 @@ type Individual struct {
 		DateOfDeath   respjson.Field
 		DeletedAt     respjson.Field
 		Email         respjson.Field
+		ExternalID    respjson.Field
 		MiddleName    respjson.Field
 		Notes         respjson.Field
 		PostalCode    respjson.Field
@@ -216,6 +223,9 @@ type IndividualNewParams struct {
 	DateOfBirth param.Opt[time.Time] `json:"date_of_birth,omitzero" format:"date"`
 	// Email address
 	Email param.Opt[string] `json:"email,omitzero" format:"email"`
+	// Customer-supplied identifier from an external system. Unique within the caller's
+	// tenant when set.
+	ExternalID param.Opt[string] `json:"external_id,omitzero"`
 	// Middle name of the individual
 	MiddleName param.Opt[string] `json:"middle_name,omitzero"`
 	// Notes about the client profile
@@ -226,8 +236,7 @@ type IndividualNewParams struct {
 	State param.Opt[string] `json:"state,omitzero"`
 	// Name suffix
 	Suffix param.Opt[string] `json:"suffix,omitzero"`
-	// Whether this client profile should be an eligible beneficiary for entities and
-	// gifts
+	// Deprecated. This field is accepted for compatibility and ignored.
 	IsBeneficiary param.Opt[bool] `json:"is_beneficiary,omitzero"`
 	// Whether the individual is deceased
 	IsDeceased param.Opt[bool] `json:"is_deceased,omitzero"`
@@ -236,7 +245,7 @@ type IndividualNewParams struct {
 	IsGrantor param.Opt[bool] `json:"is_grantor,omitzero"`
 	// Whether this is a primary client of the household (at most 2 per household)
 	IsPrimary param.Opt[bool] `json:"is_primary,omitzero"`
-	// Whether this client profile should be an eligible trustee for entities
+	// Deprecated. This field is accepted for compatibility and ignored.
 	IsTrustee param.Opt[bool] `json:"is_trustee,omitzero"`
 	paramObj
 }
@@ -264,6 +273,9 @@ type IndividualUpdateParams struct {
 	DateOfDeath param.Opt[time.Time] `json:"date_of_death,omitzero" format:"date"`
 	// Email address
 	Email param.Opt[string] `json:"email,omitzero" format:"email"`
+	// Customer-supplied identifier from an external system. Unique within the caller's
+	// tenant when set. Send null to clear.
+	ExternalID param.Opt[string] `json:"external_id,omitzero"`
 	// Middle name of the individual
 	MiddleName param.Opt[string] `json:"middle_name,omitzero"`
 	// Notes about the client profile
@@ -276,8 +288,7 @@ type IndividualUpdateParams struct {
 	Suffix param.Opt[string] `json:"suffix,omitzero"`
 	// First name of the individual
 	FirstName param.Opt[string] `json:"first_name,omitzero"`
-	// Whether this client profile should be an eligible beneficiary for entities and
-	// gifts
+	// Deprecated. This field is accepted for compatibility and ignored.
 	IsBeneficiary param.Opt[bool] `json:"is_beneficiary,omitzero"`
 	// Whether the individual is deceased
 	IsDeceased param.Opt[bool] `json:"is_deceased,omitzero"`
@@ -286,7 +297,7 @@ type IndividualUpdateParams struct {
 	IsGrantor param.Opt[bool] `json:"is_grantor,omitzero"`
 	// Whether this is a primary client of the household (at most 2 per household)
 	IsPrimary param.Opt[bool] `json:"is_primary,omitzero"`
-	// Whether this client profile should be an eligible trustee for entities
+	// Deprecated. This field is accepted for compatibility and ignored.
 	IsTrustee param.Opt[bool] `json:"is_trustee,omitzero"`
 	// Last name of the individual
 	LastName param.Opt[string] `json:"last_name,omitzero"`
@@ -306,6 +317,8 @@ type IndividualListParams struct {
 	After param.Opt[string] `query:"after,omitzero" json:"-"`
 	// Cursor for backward pagination. Returns items before this cursor.
 	Before param.Opt[string] `query:"before,omitzero" json:"-"`
+	// Filter by external ID (exact match within the caller's tenant)
+	ExternalID param.Opt[string] `query:"external_id,omitzero" json:"-"`
 	// Filter individuals by household ID
 	HouseholdID param.Opt[string] `query:"household_id,omitzero" json:"-"`
 	// Filter by primary client status
