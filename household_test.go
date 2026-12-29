@@ -42,6 +42,7 @@ func TestHouseholdNewWithOptionalParams(t *testing.T) {
 			Country:       withluminary.String("x"),
 			DateOfBirth:   withluminary.Time(time.Now()),
 			Email:         withluminary.String("dev@stainless.com"),
+			ExternalID:    withluminary.String("crm-individual-12345"),
 			IsBeneficiary: withluminary.Bool(true),
 			IsDeceased:    withluminary.Bool(true),
 			IsTrustee:     withluminary.Bool(true),
