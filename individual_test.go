@@ -38,6 +38,7 @@ func TestIndividualNewWithOptionalParams(t *testing.T) {
 		Country:       withluminary.String("x"),
 		DateOfBirth:   withluminary.Time(time.Now()),
 		Email:         withluminary.String("dev@stainless.com"),
+		ExternalID:    withluminary.String("crm-individual-12345"),
 		IsBeneficiary: withluminary.Bool(true),
 		IsDeceased:    withluminary.Bool(true),
 		IsGrantor:     withluminary.Bool(true),
@@ -107,6 +108,7 @@ func TestIndividualUpdateWithOptionalParams(t *testing.T) {
 			DateOfBirth:   withluminary.Time(time.Now()),
 			DateOfDeath:   withluminary.Time(time.Now()),
 			Email:         withluminary.String("dev@stainless.com"),
+			ExternalID:    withluminary.String("crm-individual-12345"),
 			FirstName:     withluminary.String("x"),
 			IsBeneficiary: withluminary.Bool(true),
 			IsDeceased:    withluminary.Bool(true),
@@ -147,6 +149,7 @@ func TestIndividualListWithOptionalParams(t *testing.T) {
 	_, err := client.Individuals.List(context.TODO(), withluminary.IndividualListParams{
 		After:       withluminary.String("eyJpZCI6ImhvdXNlaG9sZF8wMUFSWjNOREVLVFNWNFJSRkZRNjlHNUZBViJ9"),
 		Before:      withluminary.String("eyJpZCI6ImhvdXNlaG9sZF8wMUFSWjNOREVLVFNWNFJSRkZRNjlHNUZBViJ9"),
+		ExternalID:  withluminary.String("x"),
 		HouseholdID: withluminary.String("household_id"),
 		IsPrimary:   withluminary.Bool(true),
 		Limit:       withluminary.Int(1),
